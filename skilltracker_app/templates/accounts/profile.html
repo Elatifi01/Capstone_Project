@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - SkillTracker{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>User Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <i class="fas fa-user-circle fa-5x text-primary"></i>
+                    </div>
+                    <div class="col-md-8">
+                        <h4>{{ user.username }}</h4>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                        <p><strong>Member since:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Skills:</strong> {{ user.skills.count }}</p>
+                <a href="{% url 'tracker:skill_list' %}" class="btn btn-primary btn-sm">View Skills</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
