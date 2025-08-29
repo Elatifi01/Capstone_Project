@@ -1,27 +1,36 @@
 from django.shortcuts import render, redirect
+from django.views.generic import CreateView, UpdateView
 from django.contrib.auth import login, logout
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
+from .models import UserProfile
 from .forms import CustomUserCreationForm
 
+
 def logout_view(request):
-    # log out the user
+    # log out the current user
     logout(request)
     return redirect('tracker:dashboard')
 
-def register(request):
-    if request.method == 'POST':
-        form = CustomUserCreationForm(request.POST)
-        if form.is_valid() == True:  # redundant comparison
-            user = form.save()
-            login(request, user)  # login user after registeration
-            return redirect('tracker:skill_list')
-    else:
-        # create new form
-        form = CustomUserCreationForm()
-    return render(request, 'accounts/register.html', {'form': form})
 
-@login_required
-def profile(request):
-    # show user profile page
-    user = request.user
-    return render(request, 'accounts/profile.html', {'user': user})
+class RegisterView(CreateView):
+    model = UserProfile
+    form_class = CustomUserCreationForm
+    template_name = 'accounts/register.html'
+    success_url = reverse_lazy('tracker:dashboard')
+    
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        login(self.request, self.object)
+        return response
+
+class ProfileView(LoginRequiredMixin, UpdateView):
+    model = UserProfile
+    
+    fields = ['first_name', 'last_name', 'email', 'profile_picture', 'skill_level', 'bio']
+    template_name = 'accounts/profile.html'
+    success_url = reverse_lazy('accounts:profile')
+    
+    def get_object(self):        
+        user = self.request.user
+        return user
