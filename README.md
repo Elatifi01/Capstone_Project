@@ -19,12 +19,6 @@ Welcome to my Django capstone project! This is a personal learning management we
 -  **Authentication System** with custom user model
 
 
-##  Live Demo
-
- **Check out my 5-minute presentation video:** [*Coming Soon!*]
-
-*The video demonstrates all features in action, including the interactive charts, CRUD operations, and user workflows.*
-
 ##  Quick Start
 
 1. Navigate to the main application folder:
